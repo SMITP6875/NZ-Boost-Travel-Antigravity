@@ -1,0 +1,132 @@
+[
+  {
+    "id": "pacific-resort",
+    "name": "Pacific Resort Hotel Group",
+    "location": "Cook Islands",
+    "address": "Muri Beach, Rarotonga, Cook Islands",
+    "rating": 5,
+    "badge": "4 Resorts",
+    "badgeColor": "#059669",
+    "price": 299,
+    "priceLabel": "per night",
+    "description": "Pacific Resort Hotel Group offers award-winning luxury accommodations across the stunning Cook Islands. With four unique resorts spanning Rarotonga and Aitutaki, each property delivers an exceptional blend of Polynesian warmth and world-class hospitality.",
+    "shortDescription": "Pacific Resort Hotel Group offers award-winning luxury accommodations across the stunning Cook Islands....",
+    "images": [
+      "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800&h=500&fit=crop",
+      "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&h=500&fit=crop",
+      "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&h=500&fit=crop"
+    ],
+    "amenities": ["Free WiFi", "Pool", "Spa", "Restaurant", "Bar", "Room Service", "Beach Access", "Water Sports"],
+    "isGroup": true,
+    "resorts": [
+      { "name": "Pacific Resort Rarotonga", "price": 299 },
+      { "name": "Pacific Resort Aitutaki", "price": 499 },
+      { "name": "Te Manava Luxury Villas", "price": 599 },
+      { "name": "Little Polynesian Resort", "price": 449 }
+    ],
+    "rooms": [
+      { "name": "Premium Garden Room", "size": "45 sqm", "beds": "1 King Bed", "price": 299, "features": ["Garden View", "Private Patio", "Mini Bar"] },
+      { "name": "Beachfront Suite", "size": "65 sqm", "beds": "1 King Bed", "price": 449, "features": ["Ocean View", "Living Area", "Outdoor Shower"] },
+      { "name": "Ultimate Beachfront Villa", "size": "120 sqm", "beds": "1 King Bed + Daybed", "price": 599, "features": ["Private Pool", "Full Kitchen", "Butler Service"] }
+    ],
+    "overview": "Experience the magic of the Cook Islands with Pacific Resort Hotel Group. Our collection of four award-winning resorts offers everything from intimate boutique experiences to luxurious private villas. Each property is set on pristine white-sand beaches with crystal-clear lagoons, surrounded by lush tropical gardens. Enjoy world-class dining, rejuvenating spa treatments, and authentic Polynesian hospitality that will make your stay truly unforgettable."
+  },
+  {
+    "id": "queenstown-lakeside",
+    "name": "Queenstown Lakeside Resort",
+    "location": "Queenstown",
+    "address": "45 Lake Esplanade, Queenstown",
+    "rating": 5,
+    "badge": "Top Rated",
+    "badgeColor": "#059669",
+    "price": 349,
+    "priceLabel": "per",
+    "description": "Nestled on the shores of Lake Wakatipu with stunning views of the Remarkables mountain range. Perfect for adventure seekers and those looking for a luxurious mountain retreat.",
+    "shortDescription": "Nestled on the shores of Lake Wakatipu with stunning views of the Remarkables mountain range. Perfect for...",
+    "images": [
+      "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=500&fit=crop",
+      "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&h=500&fit=crop",
+      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800&h=500&fit=crop"
+    ],
+    "amenities": ["Free WiFi", "Spa", "Restaurant", "Gym", "Bar", "Room Service", "Lake Views", "Ski Storage"],
+    "rooms": [
+      { "name": "Mountain View Room", "size": "35 sqm", "beds": "1 Queen Bed", "price": 349, "features": ["Mountain View", "Balcony", "Mini Bar"] },
+      { "name": "Lake View Suite", "size": "55 sqm", "beds": "1 King Bed", "price": 499, "features": ["Lake View", "Living Area", "Fireplace"] },
+      { "name": "Penthouse Suite", "size": "90 sqm", "beds": "1 King Bed + Sofa Bed", "price": 799, "features": ["Panoramic Views", "Private Terrace", "Jacuzzi"] }
+    ],
+    "overview": "Queenstown Lakeside Resort offers an unparalleled luxury experience in New Zealand's adventure capital. Wake up to breathtaking views of Lake Wakatipu and the Remarkables mountain range. Our resort features world-class dining, a full-service spa, and easy access to Queenstown's renowned outdoor activities including skiing, bungee jumping, and jet boating. Whether you're seeking adventure or relaxation, our resort is your perfect base."
+  },
+  {
+    "id": "rotorua-thermal",
+    "name": "Rotorua Thermal Lodge",
+    "location": "Rotorua",
+    "address": "78 Fenton Street, Rotorua",
+    "rating": 4,
+    "badge": null,
+    "price": 179,
+    "priceLabel": "per",
+    "description": "Immerse yourself in Maori culture and geothermal wonders. Our lodge features natural hot pools and easy access to Rotorua's famous thermal attractions.",
+    "shortDescription": "Immerse yourself in Maori culture and geothermal wonders. Our lodge features natural hot pools and eas...",
+    "images": [
+      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&h=500&fit=crop",
+      "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=800&h=500&fit=crop",
+      "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&h=500&fit=crop"
+    ],
+    "amenities": ["Free WiFi", "Hot Pools", "Spa", "Restaurant", "Free Parking", "Cultural Shows", "Garden"],
+    "rooms": [
+      { "name": "Standard Room", "size": "30 sqm", "beds": "1 Queen Bed", "price": 179, "features": ["Garden View", "Tea/Coffee", "En-suite"] },
+      { "name": "Thermal Suite", "size": "45 sqm", "beds": "1 King Bed", "price": 279, "features": ["Private Hot Pool", "Balcony", "Mini Bar"] },
+      { "name": "Premium Lodge Room", "size": "55 sqm", "beds": "1 King Bed + Single", "price": 349, "features": ["Forest View", "Living Area", "Kitchenette"] }
+    ],
+    "overview": "Rotorua Thermal Lodge provides a unique accommodation experience in the heart of New Zealand's geothermal wonderland. Enjoy natural hot mineral pools right on our property, surrounded by native bush. Experience authentic Maori cultural performances, visit the famous Whakarewarewa thermal village, and explore Rotorua's stunning lakes and forests. Our lodge blends modern comfort with the region's rich cultural heritage."
+  },
+  {
+    "id": "wellington-harbour",
+    "name": "Wellington Harbour Hotel",
+    "location": "Wellington",
+    "address": "22 Oriental Parade, Wellington",
+    "rating": 4,
+    "badge": null,
+    "price": 199,
+    "priceLabel": "per",
+    "description": "Contemporary elegance meets waterfront charm. Located on the iconic Oriental Parade with easy access to Wellington's vibrant arts, dining, and entertainment scene.",
+    "shortDescription": "Contemporary elegance meets waterfront charm. Located on the iconic Oriental Parade with easy access...",
+    "images": [
+      "https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=800&h=500&fit=crop",
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&h=500&fit=crop",
+      "https://images.unsplash.com/photo-1549638441-b787d2e11f14?w=800&h=500&fit=crop"
+    ],
+    "amenities": ["Free WiFi", "Restaurant", "Bar", "Gym", "Room Service", "Harbour Views", "Concierge"],
+    "rooms": [
+      { "name": "City View Room", "size": "28 sqm", "beds": "1 Queen Bed", "price": 199, "features": ["City View", "Work Desk", "Mini Bar"] },
+      { "name": "Harbour View Room", "size": "35 sqm", "beds": "1 King Bed", "price": 289, "features": ["Harbour View", "Balcony", "Lounge Access"] },
+      { "name": "Waterfront Suite", "size": "60 sqm", "beds": "1 King Bed + Sofa Bed", "price": 449, "features": ["Panoramic Harbour View", "Living Area", "Premium Amenities"] }
+    ],
+    "overview": "Wellington Harbour Hotel is your gateway to New Zealand's creative capital. Situated on the stunning Oriental Parade waterfront, our hotel offers panoramic harbour views and easy access to Te Papa Museum, Cuba Street's eclectic dining scene, and the city's thriving arts precinct. Enjoy our rooftop bar, fine dining restaurant, and impeccable service in one of Wellington's most sought-after locations."
+  },
+  {
+    "id": "grand-auckland",
+    "name": "The Grand Auckland",
+    "location": "Auckland",
+    "address": "123 Queen Street, Auckland CBD",
+    "rating": 5,
+    "badge": "Top Rated",
+    "badgeColor": "#059669",
+    "price": 299,
+    "priceLabel": "per",
+    "description": "Experience unparalleled luxury in the heart of Auckland. Our 5-star hotel offers breathtaking harbour views, world-class dining, and premium amenities for the discerning traveller.",
+    "shortDescription": "Experience unparalleled luxury in the heart of Auckland. Our 5-star hotel offers breathtaking harbour views,...",
+    "images": [
+      "https://images.unsplash.com/photo-1455587734955-081b22074882?w=800&h=500&fit=crop",
+      "https://images.unsplash.com/photo-1529290130-4ca3753253ae?w=800&h=500&fit=crop",
+      "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&h=500&fit=crop"
+    ],
+    "amenities": ["Free WiFi", "Pool", "Spa", "Restaurant", "Gym", "Free Parking", "Room Service", "Bar"],
+    "rooms": [
+      { "name": "Deluxe City Room", "size": "32 sqm", "beds": "1 King Bed", "price": 299, "features": ["City View", "Rain Shower", "Mini Bar"] },
+      { "name": "Harbour View Suite", "size": "50 sqm", "beds": "1 King Bed", "price": 449, "features": ["Harbour View", "Living Area", "Executive Lounge"] },
+      { "name": "Presidential Suite", "size": "100 sqm", "beds": "1 King Bed + Guest Room", "price": 899, "features": ["360° Views", "Private Dining", "Butler Service"] }
+    ],
+    "overview": "The Grand Auckland sets the standard for luxury accommodation in New Zealand's largest city. Located in the heart of the CBD on iconic Queen Street, our hotel offers stunning views of the Waitemata Harbour and Rangitoto Island. Indulge in our award-winning restaurant, relax in our infinity pool, or explore Auckland's vibrant waterfront — all steps from your door. With impeccable service and attention to detail, The Grand Auckland delivers an unforgettable stay."
+  }
+]

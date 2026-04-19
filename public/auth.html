@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | NZ Boost Travel</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <style>
+    .auth-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #022c22 0%, #064e3b 50%, #059669 100%);
+      padding: 40px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-page::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(16,185,129,0.15) 0%, transparent 60%);
+      border-radius: 50%;
+    }
+    .auth-page::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(52,211,153,0.1) 0%, transparent 60%);
+      border-radius: 50%;
+    }
+    .auth-container {
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+      z-index: 2;
+    }
+    .auth-logo {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .auth-logo a {
+      font-size: 28px;
+      font-weight: 300;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+    .auth-logo a strong { font-weight: 700; }
+    .auth-logo p { color: #a7f3d0; font-size: 14px; margin-top: 6px; }
+    .auth-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+    .auth-tabs {
+      display: flex;
+      border-bottom: 2px solid #e5e7eb;
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 16px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+      color: #6b7280;
+      cursor: pointer;
+      transition: all 0.2s;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      background: none;
+    }
+    .auth-tab.active {
+      color: #059669;
+      border-bottom-color: #059669;
+    }
+    .auth-tab:hover { color: #111827; }
+    .auth-form-container { padding: 32px; }
+    .auth-form { display: none; }
+    .auth-form.active { display: block; }
+    .auth-form .form-group {
+      margin-bottom: 20px;
+    }
+    .auth-form .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+    .auth-form .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 14px;
+      transition: all 0.15s;
+      background: #f9fafb;
+    }
+    .auth-form .form-group input:focus {
+      outline: none;
+      border-color: #059669;
+      box-shadow: 0 0 0 3px rgba(5,150,105,0.1);
+      background: #fff;
+    }
+    .auth-error {
+      background: #fef2f2;
+      color: #dc2626;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: none;
+      border: 1px solid #fecaca;
+    }
+    .auth-error.visible { display: block; }
+    .auth-submit {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #059669, #064e3b);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 12px rgba(5,150,105,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .auth-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(5,150,105,0.4);
+    }
+    .auth-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .auth-submit .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      display: none;
+    }
+    .auth-submit.loading .spinner { display: block; }
+    .auth-submit.loading .btn-text { display: none; }
+    .auth-divider {
+      text-align: center;
+      margin: 20px 0;
+      color: #9ca3af;
+      font-size: 13px;
+      position: relative;
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 40%;
+      height: 1px;
+      background: #e5e7eb;
+    }
+    .auth-divider::before { left: 0; }
+    .auth-divider::after { right: 0; }
+    .auth-footer {
+      text-align: center;
+      padding: 20px 32px;
+      background: #f9fafb;
+      border-top: 1px solid #e5e7eb;
+    }
+    .auth-footer p {
+      font-size: 13px;
+      color: #6b7280;
+    }
+    .auth-footer a {
+      color: #059669;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .auth-footer a:hover { text-decoration: underline; }
+    .password-toggle {
+      position: relative;
+    }
+    .password-toggle button {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #9ca3af;
+      cursor: pointer;
+      font-size: 13px;
+      padding: 4px;
+    }
+    .password-toggle button:hover { color: #374151; }
+  </style>
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-container">
+      <div class="auth-logo">
+        <a href="/">NZ <strong>Boost</strong> Travel</a>
+        <p>Premium New Zealand Accommodation</p>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-signin" onclick="switchAuthTab('signin')">Sign In</button>
+          <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Create Account</button>
+        </div>
+
+        <div class="auth-form-container">
+          <!-- Sign In Form -->
+          <form class="auth-form active" id="form-signin" onsubmit="handleSignIn(event)">
+            <div class="auth-error" id="signin-error"></div>
+            <div class="form-group">
+              <label for="signin-email">Email Address</label>
+              <input type="email" id="signin-email" placeholder="you@example.com" required autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label for="signin-password">Password</label>
+              <div class="password-toggle">
+                <input type="password" id="signin-password" placeholder="Enter your password" required autocomplete="current-password">
+                <button type="button" onclick="togglePassword('signin-password', this)">Show</button>
+              </div>
+            </div>
+            <button type="submit" class="auth-submit" id="signin-submit">
+              <span class="btn-text">Sign In</span>
+              <div class="spinner"></div>
+            </button>
+          </form>
+
+          <!-- Sign Up Form -->
+          <form class="auth-form" id="form-signup" onsubmit="handleSignUp(event)">
+            <div class="auth-error" id="signup-error"></div>
+            <div class="form-group">
+              <label for="signup-name">Full Name</label>
+              <input type="text" id="signup-name" placeholder="John Smith" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="signup-email">Email Address</label>
+              <input type="email" id="signup-email" placeholder="you@example.com" required autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label for="signup-phone">Phone Number (optional)</label>
+              <input type="tel" id="signup-phone" placeholder="+64 21 234 567" autocomplete="tel">
+            </div>
+            <div class="form-group">
+              <label for="signup-password">Password (min 6 characters)</label>
+              <div class="password-toggle">
+                <input type="password" id="signup-password" placeholder="Create a password" required minlength="6" autocomplete="new-password">
+                <button type="button" onclick="togglePassword('signup-password', this)">Show</button>
+              </div>
+            </div>
+            <button type="submit" class="auth-submit" id="signup-submit">
+              <span class="btn-text">Create Account</span>
+              <div class="spinner"></div>
+            </button>
+          </form>
+        </div>
+
+        <div class="auth-footer">
+          <p id="auth-switch-text">Don't have an account? <a onclick="switchAuthTab('signup')">Create one</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Check URL param for initial tab
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('mode') === 'signup') switchAuthTab('signup');
+
+    function switchAuthTab(tab) {
+      document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+      document.getElementById(`tab-${tab}`).classList.add('active');
+      document.getElementById(`form-${tab}`).classList.add('active');
+      document.getElementById('auth-switch-text').innerHTML = tab === 'signin'
+        ? 'Don\'t have an account? <a onclick="switchAuthTab(\'signup\')">Create one</a>'
+        : 'Already have an account? <a onclick="switchAuthTab(\'signin\')">Sign in</a>';
+    }
+
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = 'Hide';
+      } else {
+        input.type = 'password';
+        btn.textContent = 'Show';
+      }
+    }
+
+    function showError(formId, message) {
+      const errorEl = document.getElementById(`${formId}-error`);
+      errorEl.textContent = message;
+      errorEl.classList.add('visible');
+    }
+
+    function hideError(formId) {
+      document.getElementById(`${formId}-error`).classList.remove('visible');
+    }
+
+    function setLoading(btnId, loading) {
+      const btn = document.getElementById(btnId);
+      if (loading) { btn.classList.add('loading'); btn.disabled = true; }
+      else { btn.classList.remove('loading'); btn.disabled = false; }
+    }
+
+    async function handleSignIn(e) {
+      e.preventDefault();
+      hideError('signin');
+      setLoading('signin-submit', true);
+
+      try {
+        const res = await fetch('/api/auth/signin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('signin-email').value.trim(),
+            password: document.getElementById('signin-password').value,
+          }),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) throw new Error(data.error || 'Sign in failed');
+
+        // Store auth
+        localStorage.setItem('nzb_token', data.token);
+        localStorage.setItem('nzb_user', JSON.stringify(data.user));
+
+        // Redirect
+        const redirect = params.get('redirect') || '/';
+        window.location.href = redirect;
+      } catch (err) {
+        showError('signin', err.message);
+      } finally {
+        setLoading('signin-submit', false);
+      }
+    }
+
+    async function handleSignUp(e) {
+      e.preventDefault();
+      hideError('signup');
+      setLoading('signup-submit', true);
+
+      try {
+        const res = await fetch('/api/auth/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: document.getElementById('signup-name').value.trim(),
+            email: document.getElementById('signup-email').value.trim(),
+            phone: document.getElementById('signup-phone').value.trim(),
+            password: document.getElementById('signup-password').value,
+          }),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) throw new Error(data.error || 'Sign up failed');
+
+        // Store auth
+        localStorage.setItem('nzb_token', data.token);
+        localStorage.setItem('nzb_user', JSON.stringify(data.user));
+
+        // Redirect
+        const redirect = params.get('redirect') || '/';
+        window.location.href = redirect;
+      } catch (err) {
+        showError('signup', err.message);
+      } finally {
+        setLoading('signup-submit', false);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings | NZ Boost Travel</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <style>
+    .bookings-page { padding: 48px 0 72px; }
+    .bookings-header { margin-bottom: 32px; }
+    .bookings-header h1 { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
+    .bookings-header p { color: var(--text-muted); font-size: 15px; }
+    .booking-list { display: flex; flex-direction: column; gap: 16px; }
+    .booking-item {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+    .booking-item:hover { box-shadow: var(--shadow-md); }
+    .booking-item__main {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      padding: 24px;
+      align-items: center;
+    }
+    .booking-item__info h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .booking-item__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .booking-item__meta span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .booking-item__right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .booking-item__right .ref {
+      font-family: monospace;
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .booking-item__right .amount {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .booking-item__right .amount small {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .status-badge.confirmed {
+      background: #ecfdf5;
+      color: #059669;
+    }
+    .status-badge.pending {
+      background: #fffbeb;
+      color: #d97706;
+    }
+    .status-badge.cancelled {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      background: var(--white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--gray-200);
+    }
+    .empty-state svg { color: var(--text-light); margin-bottom: 16px; }
+    .empty-state h2 { font-size: 20px; margin-bottom: 8px; color: var(--text-secondary); }
+    .empty-state p { color: var(--text-muted); font-size: 14px; margin-bottom: 24px; }
+    @media (max-width: 768px) {
+      .booking-item__main { grid-template-columns: 1fr; gap: 16px; }
+      .booking-item__right { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar__left">
+        <a href="tel:+6421234567"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> +64 21 234 567</a>
+        <a href="mailto:info@nzboosttravel.co.nz"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg> info@nzboosttravel.co.nz</a>
+      </div>
+      <div class="top-bar__right"><span>Premium New Zealand Accommodation</span></div>
+    </div>
+  </div>
+
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="/" class="navbar__logo">NZ <strong>Boost</strong> Travel</a>
+      <div class="navbar__toggle" id="nav-toggle"><span></span><span></span><span></span></div>
+      <div class="navbar__links" id="nav-links">
+        <a href="/">Home</a>
+        <a href="/hotels.html">Hotels</a>
+        <a href="/promotions.html">Promotions</a>
+        <a href="/hotels.html" class="btn-book">Book Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>My Bookings</h1>
+      <p>View and manage your accommodation bookings</p>
+    </div>
+  </section>
+
+  <section class="bookings-page">
+    <div class="container" id="bookings-content">
+      <div class="loading-state">
+        <div class="spinner-lg"></div>
+        <p>Loading your bookings...</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand"><h3>NZ <strong>Boost</strong> Travel</h3><p>Your gateway to premium New Zealand and Pacific Island accommodation.</p></div>
+        <div class="footer__links"><h4>Quick Links</h4><ul><li><a href="#">About Us</a></li><li><a href="/hotels.html">Destinations</a></li><li><a href="/promotions.html">Special Offers</a></li></ul></div>
+        <div class="footer__links"><h4>Support</h4><ul><li><a href="#">Help Center</a></li><li><a href="#">Cancellation Policy</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+      </div>
+    </div>
+    <div class="footer__bottom"><div class="container">&copy; 2024 NZ Boost Travel. All rights reserved.</div></div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const container = document.getElementById('bookings-content');
+
+      if (!isLoggedIn()) {
+        window.location.href = '/auth.html?redirect=/my-bookings.html';
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/my-bookings', {
+          headers: authHeaders(),
+        });
+
+        if (res.status === 401) {
+          logout();
+          return;
+        }
+
+        const data = await res.json();
+        const bookings = data.bookings || [];
+
+        if (bookings.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <svg width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>
+              </svg>
+              <h2>No Bookings Yet</h2>
+              <p>You haven't made any bookings. Start exploring our premium accommodations!</p>
+              <a href="/hotels.html" class="btn-primary">Browse Hotels</a>
+            </div>`;
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="bookings-header">
+            <h1>My Bookings</h1>
+            <p>${bookings.length} booking${bookings.length !== 1 ? 's' : ''} found</p>
+          </div>
+          <div class="booking-list">
+            ${bookings.map(b => `
+              <div class="booking-item">
+                <div class="booking-item__main">
+                  <div class="booking-item__info">
+                    <h3>${escapeHtml(b.hotel_name)}</h3>
+                    <div class="booking-item__meta">
+                      <span>🏨 ${escapeHtml(b.room_name || 'Standard Room')}</span>
+                      <span>📅 ${b.check_in ? formatDate(b.check_in) : 'TBC'} → ${b.check_out ? formatDate(b.check_out) : 'TBC'}</span>
+                      <span>👥 ${b.guests || '2 Adults'}</span>
+                    </div>
+                    <span class="status-badge ${b.status}">${b.status.charAt(0).toUpperCase() + b.status.slice(1)}</span>
+                  </div>
+                  <div class="booking-item__right">
+                    <div class="ref">${b.reference}</div>
+                    <div class="amount">$${Number(b.total_amount).toFixed(2)} <small>NZD</small></div>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>`;
+      } catch (err) {
+        console.error(err);
+        container.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:60px;">Failed to load bookings. Please try again.</p>';
+      }
+    });
+  </script>
+</body>
+</html>

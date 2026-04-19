@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | NZ Boost Travel</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <style>
+    .admin-page { padding: 32px 0 72px; }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; flex-wrap: wrap; gap: 16px; }
+    .admin-header h1 { font-size: 28px; font-weight: 700; }
+    .admin-header p { color: var(--text-muted); font-size: 14px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+    }
+    .stat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .stat-card__label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .stat-card__value {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .stat-card__value.green { color: var(--primary); }
+    .stat-card__sub {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+    .admin-section {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 32px;
+      overflow: hidden;
+    }
+    .admin-section__header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--gray-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .admin-section__header h2 {
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .admin-section__header .count-badge {
+      background: var(--primary-bg);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0 24px;
+    }
+    .admin-tab {
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: all 0.15s;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+    }
+    .admin-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .admin-tab:hover { color: var(--text-primary); }
+    .admin-table-wrap {
+      overflow-x: auto;
+      display: none;
+    }
+    .admin-table-wrap.active { display: block; }
+    table.admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .admin-table th {
+      text-align: left;
+      padding: 12px 16px;
+      background: var(--gray-50);
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .admin-table td {
+      padding: 12px 16px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--gray-100);
+      white-space: nowrap;
+    }
+    .admin-table tr:hover td {
+      background: var(--gray-50);
+    }
+    .admin-table .status {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .admin-table .status.confirmed, .admin-table .status.paid { background: #ecfdf5; color: #059669; }
+    .admin-table .status.pending { background: #fffbeb; color: #d97706; }
+    .admin-table .status.cancelled, .admin-table .status.failed { background: #fef2f2; color: #dc2626; }
+    .admin-table .status.admin { background: #eef2ff; color: #4f46e5; }
+    .admin-table .status.user { background: var(--gray-100); color: var(--text-muted); }
+    .admin-empty {
+      text-align: center;
+      padding: 48px;
+      color: var(--text-muted);
+    }
+    @media (max-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="/" class="navbar__logo">NZ <strong>Boost</strong> Travel</a>
+      <div class="navbar__toggle" id="nav-toggle"><span></span><span></span><span></span></div>
+      <div class="navbar__links" id="nav-links">
+        <a href="/">Home</a>
+        <a href="/hotels.html">Hotels</a>
+        <a href="/promotions.html">Promotions</a>
+        <a href="/hotels.html" class="btn-book">Book Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-banner" style="padding:40px 0;">
+    <div class="container">
+      <h1>Admin Dashboard</h1>
+      <p>Manage bookings, payments, and users</p>
+    </div>
+  </section>
+
+  <section class="admin-page">
+    <div class="container" id="admin-content">
+      <div class="loading-state">
+        <div class="spinner-lg"></div>
+        <p>Loading dashboard...</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const container = document.getElementById('admin-content');
+
+      if (!isLoggedIn()) {
+        window.location.href = '/auth.html?redirect=/admin.html';
+        return;
+      }
+
+      const user = getUser();
+      if (!user || user.role !== 'admin') {
+        container.innerHTML = `
+          <div style="text-align:center;padding:80px 20px;">
+            <h2>Access Denied</h2>
+            <p style="color:var(--text-muted);margin:12px 0 24px;">You don't have admin privileges.</p>
+            <a href="/" class="btn-primary">Back to Home</a>
+          </div>`;
+        return;
+      }
+
+      try {
+        const headers = authHeaders();
+
+        const [statsRes, bookingsRes, paymentsRes, usersRes] = await Promise.all([
+          fetch('/api/admin/stats', { headers }),
+          fetch('/api/admin/bookings', { headers }),
+          fetch('/api/admin/payments', { headers }),
+          fetch('/api/admin/users', { headers }),
+        ]);
+
+        if (statsRes.status === 403 || statsRes.status === 401) {
+          container.innerHTML = '<div style="text-align:center;padding:80px;"><h2>Access Denied</h2><p>Admin privileges required.</p></div>';
+          return;
+        }
+
+        const stats = await statsRes.json();
+        const { bookings } = await bookingsRes.json();
+        const { payments } = await paymentsRes.json();
+        const { users } = await usersRes.json();
+
+        container.innerHTML = `
+          <!-- Stats -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-card__label">Total Users</div>
+              <div class="stat-card__value">${stats.users}</div>
+              <div class="stat-card__sub">Registered accounts</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__label">Total Bookings</div>
+              <div class="stat-card__value">${stats.bookings}</div>
+              <div class="stat-card__sub">${stats.recentBookings} this month</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__label">Total Revenue</div>
+              <div class="stat-card__value green">$${Number(stats.totalRevenue).toFixed(2)}</div>
+              <div class="stat-card__sub">NZD confirmed</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__label">Payments</div>
+              <div class="stat-card__value">${stats.payments}</div>
+              <div class="stat-card__sub">$${Number(stats.totalPaid).toFixed(2)} total paid</div>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="admin-section">
+            <div class="admin-tabs">
+              <button class="admin-tab active" onclick="switchAdminTab('bookings')">Bookings (${bookings.length})</button>
+              <button class="admin-tab" onclick="switchAdminTab('payments')">Payments (${payments.length})</button>
+              <button class="admin-tab" onclick="switchAdminTab('users')">Users (${users.length})</button>
+            </div>
+
+            <!-- Bookings Table -->
+            <div class="admin-table-wrap active" id="tab-bookings">
+              ${bookings.length === 0 ? '<div class="admin-empty">No bookings yet</div>' : `
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Reference</th>
+                    <th>Hotel</th>
+                    <th>Guest</th>
+                    <th>Email</th>
+                    <th>Check-in</th>
+                    <th>Check-out</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${bookings.map(b => `
+                    <tr>
+                      <td style="font-family:monospace;font-weight:600;color:var(--primary);">${b.reference}</td>
+                      <td>${escapeHtml(b.hotel_name)}</td>
+                      <td>${escapeHtml(b.guest_name)}</td>
+                      <td>${escapeHtml(b.guest_email)}</td>
+                      <td>${b.check_in || '—'}</td>
+                      <td>${b.check_out || '—'}</td>
+                      <td style="font-weight:600;">$${Number(b.total_amount).toFixed(2)}</td>
+                      <td><span class="status ${b.status}">${b.status}</span></td>
+                      <td>${b.created_at ? new Date(b.created_at).toLocaleDateString() : '—'}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>`}
+            </div>
+
+            <!-- Payments Table -->
+            <div class="admin-table-wrap" id="tab-payments">
+              ${payments.length === 0 ? '<div class="admin-empty">No payments yet</div>' : `
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Booking Ref</th>
+                    <th>Hotel</th>
+                    <th>Guest</th>
+                    <th>Amount</th>
+                    <th>Currency</th>
+                    <th>Status</th>
+                    <th>Stripe Session</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${payments.map(p => `
+                    <tr>
+                      <td style="font-family:monospace;font-weight:600;color:var(--primary);">${p.booking_reference || '—'}</td>
+                      <td>${escapeHtml(p.hotel_name || '—')}</td>
+                      <td>${escapeHtml(p.guest_name || p.receipt_email || '—')}</td>
+                      <td style="font-weight:600;">$${Number(p.amount).toFixed(2)}</td>
+                      <td>${(p.currency || 'nzd').toUpperCase()}</td>
+                      <td><span class="status ${p.payment_status}">${p.payment_status}</span></td>
+                      <td style="font-size:11px;max-width:180px;overflow:hidden;text-overflow:ellipsis;">${p.stripe_session_id || '—'}</td>
+                      <td>${p.created_at ? new Date(p.created_at).toLocaleDateString() : '—'}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>`}
+            </div>
+
+            <!-- Users Table -->
+            <div class="admin-table-wrap" id="tab-users">
+              ${users.length === 0 ? '<div class="admin-empty">No users yet</div>' : `
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Role</th>
+                    <th>Joined</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${users.map(u => `
+                    <tr>
+                      <td>${u.id}</td>
+                      <td style="font-weight:500;">${escapeHtml(u.name)}</td>
+                      <td>${escapeHtml(u.email)}</td>
+                      <td>${u.phone || '—'}</td>
+                      <td><span class="status ${u.role}">${u.role}</span></td>
+                      <td>${u.created_at ? new Date(u.created_at).toLocaleDateString() : '—'}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>`}
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        console.error(err);
+        container.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:60px;">Failed to load dashboard. Please try again.</p>';
+      }
+    });
+
+    function switchAdminTab(tab) {
+      document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.admin-table-wrap').forEach(w => w.classList.remove('active'));
+      event.target.classList.add('active');
+      document.getElementById(`tab-${tab}`).classList.add('active');
+    }
+  </script>
+</body>
+</html>
