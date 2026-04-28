@@ -239,11 +239,12 @@ function renderHotelDetails(hotel) {
             </h3>
             <div class="extras-grid">
               ${EXTRAS.map(e => `
-                <div class="extra-item" onclick="this.querySelector('input').click()">
+                <label class="extra-item" for="extra-${e.id}">
                   <input type="checkbox" id="extra-${e.id}" data-price="${e.price}" data-name="${e.name}" onchange="updatePriceSummary()">
-                  <label for="extra-${e.id}">${e.name}</label>
+                  <span class="extra-item__check"></span>
+                  <span class="extra-item__name">${e.name}</span>
                   <span class="extra-price">+$${e.price}</span>
-                </div>
+                </label>
               `).join('')}
             </div>
           </div>

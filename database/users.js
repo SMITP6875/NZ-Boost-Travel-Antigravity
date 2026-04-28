@@ -6,9 +6,11 @@ const stmts = {
     VALUES (@name, @email, @password_hash, @phone, @role)
   `),
   findByEmail: db.prepare('SELECT * FROM users WHERE email = ?'),
-  findById: db.prepare('SELECT id, name, email, phone, role, created_at FROM users WHERE id = ?'),
-  getAll: db.prepare('SELECT id, name, email, phone, role, created_at FROM users ORDER BY created_at DESC'),
+  findById: db.prepare('SELECT id, name, email, phone, role, welcome_email_sent, created_at FROM users WHERE id = ?'),
+  getAll: db.prepare('SELECT id, name, email, phone, role, welcome_email_sent, created_at FROM users ORDER BY created_at DESC'),
   count: db.prepare('SELECT COUNT(*) as count FROM users'),
+  markWelcomeEmailSent: db.prepare('UPDATE users SET welcome_email_sent = 1 WHERE id = ?'),
+  checkWelcomeEmail: db.prepare('SELECT welcome_email_sent FROM users WHERE id = ?'),
 };
 
 function createUser({ name, email, password_hash, phone = '', role = 'user' }) {
@@ -39,4 +41,27 @@ function getUserCount() {
   return stmts.count.get().count;
 }
 
-module.exports = { createUser, findUserByEmail, findUserById, getAllUsers, getUserCount };
+function markWelcomeEmailSent(userId) {
+  try {
+    stmts.markWelcomeEmailSent.run(userId);
+    return true;
+  } catch (err) {
+    console.error('Failed to mark welcome email sent:', err.message);
+    return false;
+  }
+}
+
+function isWelcomeEmailSent(userId) {
+  const row = stmts.checkWelcomeEmail.get(userId);
+  return row ? row.welcome_email_sent === 1 : false;
+}
+
+module.exports = {
+  createUser,
+  findUserByEmail,
+  findUserById,
+  getAllUsers,
+  getUserCount,
+  markWelcomeEmailSent,
+  isWelcomeEmailSent,
+};

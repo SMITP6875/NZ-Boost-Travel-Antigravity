@@ -2,7 +2,7 @@
    NZ Boost Travel — Design System & Global Styles
    ═══════════════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
 
 /* ─── CSS Variables ──────────────────────────────────── */
 :root {
@@ -1583,7 +1583,7 @@ input, select, textarea { font-family: inherit; }
   min-height: 80px;
 }
 
-/* Extras checkboxes */
+/* Extras checkboxes — Fixed with <label> for full-area click */
 .extras-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1593,31 +1593,82 @@ input, select, textarea { font-family: inherit; }
 .extra-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
-  border: 1px solid var(--gray-200);
+  gap: 12px;
+  padding: 14px 16px;
+  border: 2px solid var(--gray-200);
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: all 0.2s ease;
+  user-select: none;
+  position: relative;
 }
 
 .extra-item:hover {
   border-color: var(--primary-lightest);
-  background: var(--primary-bg);
+  background: var(--primary-bg-subtle);
 }
 
 .extra-item input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--primary);
-  cursor: pointer;
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
 }
 
-.extra-item label {
-  cursor: pointer;
+.extra-item__check {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--gray-300);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.extra-item__check::after {
+  content: '✓';
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.2s ease;
+}
+
+.extra-item input[type="checkbox"]:checked ~ .extra-item__check {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 2px 8px rgba(5,150,105,0.3);
+}
+
+.extra-item input[type="checkbox"]:checked ~ .extra-item__check::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.extra-item input[type="checkbox"]:checked ~ .extra-item__name {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.extra-item input[type="checkbox"]:checked ~ .extra-price {
+  color: var(--dark-light);
+}
+
+.extra-item:has(input:checked) {
+  border-color: var(--primary);
+  background: var(--primary-bg);
+}
+
+.extra-item__name {
   font-size: 14px;
   color: var(--text-primary);
   flex: 1;
+  transition: all 0.2s;
 }
 
 .extra-item .extra-price {
@@ -2057,4 +2108,349 @@ input, select, textarea { font-family: inherit; }
 
 .stripe-badge svg {
   height: 20px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   PREMIUM 3D ANIMATIONS & VISUAL EFFECTS
+   ═══════════════════════════════════════════════════════ */
+
+/* ─── Page Load Animation ────────────────────────────── */
+@keyframes pageReveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+body {
+  animation: pageReveal 0.6s ease;
+}
+
+/* ─── Glassmorphism Navbar ───────────────────────────── */
+.navbar.scrolled {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(16px) saturate(1.8);
+  -webkit-backdrop-filter: blur(16px) saturate(1.8);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+  border-bottom-color: rgba(229,231,235,0.5);
+}
+
+.navbar.scrolled .container {
+  height: 58px;
+  transition: height 0.3s ease;
+}
+
+/* ─── Premium Hero with 3D Depth ─────────────────────── */
+.hero {
+  min-height: 600px;
+  perspective: 1200px;
+  overflow: hidden;
+}
+
+.hero__bg img {
+  animation: heroZoom 25s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.12); }
+}
+
+/* Floating gradient orbs */
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(16,185,129,0.2) 0%, transparent 65%);
+  border-radius: 50%;
+  top: -10%;
+  right: -5%;
+  animation: orbFloat 8s ease-in-out infinite alternate;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(52,211,153,0.15) 0%, transparent 65%);
+  border-radius: 50%;
+  bottom: -5%;
+  left: 10%;
+  animation: orbFloat2 10s ease-in-out infinite alternate;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes orbFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-40px, 30px) scale(1.15); }
+}
+
+@keyframes orbFloat2 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, -20px) scale(1.1); }
+}
+
+/* Hero text animations */
+.hero__content h1 {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  animation: heroTextReveal 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.hero__content p {
+  animation: heroTextReveal 1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+}
+
+.hero__search {
+  animation: heroTextReveal 1s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+}
+
+@keyframes heroTextReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* ─── Stats Bar ──────────────────────────────────────── */
+.stats-bar {
+  position: relative;
+  z-index: 10;
+  margin-top: -36px;
+}
+
+.stats-bar__inner {
+  max-width: 900px;
+  margin: 0 auto;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-lg);
+  padding: 28px 48px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+  border: 1px solid rgba(229,231,235,0.6);
+}
+
+.stats-bar__item {
+  text-align: center;
+}
+
+.stats-bar__number {
+  font-family: 'Outfit', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stats-bar__label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.stats-bar__divider {
+  width: 1px;
+  height: 48px;
+  background: var(--gray-200);
+}
+
+@media (max-width: 768px) {
+  .stats-bar__inner {
+    padding: 20px 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .stats-bar__divider { display: none; }
+  .stats-bar__item { flex: 1; min-width: 100px; }
+  .stats-bar__number { font-size: 28px; }
+  .hero__content h1 { font-size: 36px; }
+}
+
+/* ─── Section Headers — Premium ──────────────────────── */
+.section-header h2 {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* ─── Scroll-Triggered Animations ────────────────────── */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-animate].animated {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-animate="fade-up"] {
+  transform: translateY(40px);
+}
+
+[data-animate="fade-left"] {
+  transform: translateX(-40px);
+}
+
+[data-animate="fade-right"] {
+  transform: translateX(40px);
+}
+
+[data-animate="scale"] {
+  transform: scale(0.9);
+}
+
+[data-animate].animated {
+  transform: translateY(0) translateX(0) scale(1);
+}
+
+/* Stagger children */
+[data-animate-stagger] > * {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+[data-animate-stagger].animated > *:nth-child(1) { transition-delay: 0.05s; opacity: 1; transform: none; }
+[data-animate-stagger].animated > *:nth-child(2) { transition-delay: 0.12s; opacity: 1; transform: none; }
+[data-animate-stagger].animated > *:nth-child(3) { transition-delay: 0.19s; opacity: 1; transform: none; }
+[data-animate-stagger].animated > *:nth-child(4) { transition-delay: 0.26s; opacity: 1; transform: none; }
+[data-animate-stagger].animated > *:nth-child(5) { transition-delay: 0.33s; opacity: 1; transform: none; }
+[data-animate-stagger].animated > *:nth-child(6) { transition-delay: 0.40s; opacity: 1; transform: none; }
+
+/* ─── 3D Card Hover Effects ──────────────────────────── */
+.property-card,
+.offer-card,
+.value-card,
+.dest-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.property-card:hover {
+  transform: translateY(-6px) rotateX(2deg);
+  box-shadow: 0 24px 48px -12px rgba(0,0,0,0.12), 0 8px 16px -6px rgba(0,0,0,0.06);
+}
+
+/* ─── Floating Particles (hero section) ──────────────── */
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(167, 243, 208, 0.5);
+  border-radius: 50%;
+  animation: particleFloat linear infinite;
+}
+
+.hero-particle:nth-child(1) { left: 10%; animation-duration: 12s; animation-delay: 0s; width: 3px; height: 3px; }
+.hero-particle:nth-child(2) { left: 25%; animation-duration: 15s; animation-delay: 2s; width: 5px; height: 5px; }
+.hero-particle:nth-child(3) { left: 40%; animation-duration: 10s; animation-delay: 1s; }
+.hero-particle:nth-child(4) { left: 55%; animation-duration: 14s; animation-delay: 3s; width: 3px; height: 3px; }
+.hero-particle:nth-child(5) { left: 70%; animation-duration: 11s; animation-delay: 0.5s; width: 6px; height: 6px; }
+.hero-particle:nth-child(6) { left: 85%; animation-duration: 13s; animation-delay: 2.5s; }
+.hero-particle:nth-child(7) { left: 50%; animation-duration: 16s; animation-delay: 1.5s; width: 3px; height: 3px; }
+.hero-particle:nth-child(8) { left: 15%; animation-duration: 9s; animation-delay: 4s; width: 5px; height: 5px; }
+
+@keyframes particleFloat {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-20vh) rotate(720deg); opacity: 0; }
+}
+
+/* ─── Button Ripple Effect ───────────────────────────── */
+.btn-book, .btn-book-now, .btn-pay, .hero__search-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-book::after, .btn-book-now::after, .hero__search-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255,255,255,0.15);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.5s ease, height 0.5s ease;
+}
+
+.btn-book:hover::after, .btn-book-now:hover::after, .hero__search-btn:hover::after {
+  width: 300px;
+  height: 300px;
+}
+
+/* ─── Destination Card 3D Perspective ────────────────── */
+.dest-card {
+  perspective: 800px;
+}
+
+.dest-card:hover img {
+  transform: scale(1.1) rotateY(2deg);
+}
+
+.dest-card__overlay {
+  transition: all 0.4s ease;
+}
+
+.dest-card:hover .dest-card__overlay {
+  background: linear-gradient(to top, rgba(2,44,34,0.85) 0%, transparent 70%);
+}
+
+.dest-card:hover .dest-card__overlay h3 {
+  transform: translateY(-4px);
+  transition: transform 0.3s ease;
+}
+
+/* ─── Premium Gradient Text ──────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary-lighter), var(--primary), var(--dark-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Glow Effects ───────────────────────────────────── */
+.glow-primary {
+  box-shadow: 0 0 20px rgba(5,150,105,0.15), 0 4px 12px rgba(5,150,105,0.1);
+}
+
+/* ─── Shimmer Loading ────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-50) 50%, var(--gray-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
 }

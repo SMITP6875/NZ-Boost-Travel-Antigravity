@@ -132,11 +132,11 @@
       font-size: 11px;
       font-weight: 600;
     }
-    .admin-table .status.confirmed, .admin-table .status.paid { background: #ecfdf5; color: #059669; }
+    .admin-table .status.confirmed, .admin-table .status.paid, .admin-table .status.sent, .admin-table .status.success { background: #ecfdf5; color: #059669; }
     .admin-table .status.pending { background: #fffbeb; color: #d97706; }
-    .admin-table .status.cancelled, .admin-table .status.failed { background: #fef2f2; color: #dc2626; }
+    .admin-table .status.cancelled, .admin-table .status.failed, .admin-table .status.expired { background: #fef2f2; color: #dc2626; }
     .admin-table .status.admin { background: #eef2ff; color: #4f46e5; }
-    .admin-table .status.user { background: var(--gray-100); color: var(--text-muted); }
+    .admin-table .status.user, .admin-table .status.signup { background: var(--gray-100); color: var(--text-muted); }
     .admin-empty {
       text-align: center;
       padding: 48px;
@@ -204,11 +204,13 @@
       try {
         const headers = authHeaders();
 
-        const [statsRes, bookingsRes, paymentsRes, usersRes] = await Promise.all([
+        const [statsRes, bookingsRes, paymentsRes, usersRes, signinRes, emailRes] = await Promise.all([
           fetch('/api/admin/stats', { headers }),
           fetch('/api/admin/bookings', { headers }),
           fetch('/api/admin/payments', { headers }),
           fetch('/api/admin/users', { headers }),
+          fetch('/api/admin/signin-logs', { headers }),
+          fetch('/api/admin/email-logs', { headers }),
         ]);
 
         if (statsRes.status === 403 || statsRes.status === 401) {
@@ -220,6 +222,8 @@
         const { bookings } = await bookingsRes.json();
         const { payments } = await paymentsRes.json();
         const { users } = await usersRes.json();
+        const { logs: signinLogs } = await signinRes.json();
+        const { logs: emailLogs } = await emailRes.json();
 
         container.innerHTML = `
           <!-- Stats -->
@@ -252,6 +256,8 @@
               <button class="admin-tab active" onclick="switchAdminTab('bookings')">Bookings (${bookings.length})</button>
               <button class="admin-tab" onclick="switchAdminTab('payments')">Payments (${payments.length})</button>
               <button class="admin-tab" onclick="switchAdminTab('users')">Users (${users.length})</button>
+              <button class="admin-tab" onclick="switchAdminTab('signin-logs')">Sign-in Logs (${signinLogs.length})</button>
+              <button class="admin-tab" onclick="switchAdminTab('email-logs')">Email Logs (${emailLogs.length})</button>
             </div>
 
             <!-- Bookings Table -->
@@ -345,6 +351,60 @@
                       <td>${u.phone || '—'}</td>
                       <td><span class="status ${u.role}">${u.role}</span></td>
                       <td>${u.created_at ? new Date(u.created_at).toLocaleDateString() : '—'}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>`}
+            </div>
+
+            <!-- Sign-in Logs Table -->
+            <div class="admin-table-wrap" id="tab-signin-logs">
+              ${signinLogs.length === 0 ? '<div class="admin-empty">No sign-in activity yet</div>' : `
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>IP Address</th>
+                    <th>Reason</th>
+                    <th>Date/Time</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${signinLogs.map(l => `
+                    <tr>
+                      <td>${escapeHtml(l.email)}</td>
+                      <td><span class="status ${l.status}">${l.status}</span></td>
+                      <td style="font-family:monospace;font-size:11px;">${l.ip_address || '—'}</td>
+                      <td>${escapeHtml(l.failure_reason || '—')}</td>
+                      <td>${l.created_at ? new Date(l.created_at + 'Z').toLocaleString() : '—'}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>`}
+            </div>
+
+            <!-- Email Logs Table -->
+            <div class="admin-table-wrap" id="tab-email-logs">
+              ${emailLogs.length === 0 ? '<div class="admin-empty">No emails sent yet</div>' : `
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Recipient</th>
+                    <th>Booking Ref</th>
+                    <th>Status</th>
+                    <th>Date/Time</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${emailLogs.map(e => `
+                    <tr>
+                      <td><span class="status ${e.type === 'welcome' ? 'signup' : 'confirmed'}">${e.type}</span></td>
+                      <td>${escapeHtml(e.recipient)}</td>
+                      <td style="font-family:monospace;font-weight:600;color:var(--primary);">${e.booking_reference || '—'}</td>
+                      <td><span class="status ${e.status}">${e.status}</span></td>
+                      <td>${e.sent_at ? new Date(e.sent_at + 'Z').toLocaleString() : '—'}</td>
                     </tr>
                   `).join('')}
                 </tbody>

@@ -18,6 +18,7 @@ db.exec(`
     password_hash TEXT NOT NULL,
     phone TEXT DEFAULT '',
     role TEXT DEFAULT 'user',
+    welcome_email_sent INTEGER DEFAULT 0,
     created_at TEXT DEFAULT (datetime('now'))
   );
 
@@ -55,9 +56,81 @@ db.exec(`
     currency TEXT DEFAULT 'nzd',
     receipt_email TEXT,
     created_at TEXT DEFAULT (datetime('now')),
+    updated_at TEXT DEFAULT '',
     FOREIGN KEY (booking_id) REFERENCES bookings(id)
   );
+
+  CREATE TABLE IF NOT EXISTS signin_logs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    email TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'success',
+    ip_address TEXT DEFAULT '',
+    user_agent TEXT DEFAULT '',
+    failure_reason TEXT DEFAULT '',
+    created_at TEXT DEFAULT (datetime('now')),
+    FOREIGN KEY (user_id) REFERENCES users(id)
+  );
+
+  CREATE TABLE IF NOT EXISTS payment_status_history (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    payment_id INTEGER NOT NULL,
+    old_status TEXT DEFAULT '',
+    new_status TEXT NOT NULL,
+    reason TEXT DEFAULT '',
+    changed_at TEXT DEFAULT (datetime('now')),
+    FOREIGN KEY (payment_id) REFERENCES payments(id)
+  );
+
+  CREATE TABLE IF NOT EXISTS email_logs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    type TEXT NOT NULL,
+    recipient TEXT NOT NULL,
+    booking_reference TEXT DEFAULT '',
+    subject TEXT DEFAULT '',
+    status TEXT DEFAULT 'sent',
+    error_message TEXT DEFAULT '',
+    sent_at TEXT DEFAULT (datetime('now'))
+  );
 `);
+
+// ─── Safe ALTER TABLE for existing databases ────────────
+// Add columns that might not exist in older databases
+const safeAlterStatements = [
+  `ALTER TABLE users ADD COLUMN welcome_email_sent INTEGER DEFAULT 0`,
+  `ALTER TABLE payments ADD COLUMN updated_at TEXT DEFAULT ''`,
+];
+
+for (const stmt of safeAlterStatements) {
+  try {
+    db.exec(stmt);
+  } catch (err) {
+    // Column already exists — safe to ignore
+    if (!err.message.includes('duplicate column')) {
+      console.warn('ALTER TABLE warning:', err.message);
+    }
+  }
+}
+
+// ─── Create Indexes for Performance ─────────────────────
+const indexStatements = [
+  `CREATE INDEX IF NOT EXISTS idx_bookings_user_id ON bookings(user_id)`,
+  `CREATE INDEX IF NOT EXISTS idx_bookings_reference ON bookings(reference)`,
+  `CREATE INDEX IF NOT EXISTS idx_bookings_email ON bookings(guest_email)`,
+  `CREATE INDEX IF NOT EXISTS idx_payments_session ON payments(stripe_session_id)`,
+  `CREATE INDEX IF NOT EXISTS idx_payments_booking ON payments(booking_id)`,
+  `CREATE INDEX IF NOT EXISTS idx_signin_logs_email ON signin_logs(email)`,
+  `CREATE INDEX IF NOT EXISTS idx_email_logs_type_recipient ON email_logs(type, recipient)`,
+  `CREATE INDEX IF NOT EXISTS idx_email_logs_booking ON email_logs(booking_reference)`,
+];
+
+for (const stmt of indexStatements) {
+  try {
+    db.exec(stmt);
+  } catch (err) {
+    console.warn('Index creation warning:', err.message);
+  }
+}
 
 console.log('✅ Database initialized at', DB_PATH);
 

@@ -1,6 +1,6 @@
 /**
  * NZ Boost Travel — Shared Application JavaScript
- * Handles: Navigation, Auth State, Toasts, Utilities
+ * Handles: Navigation, Auth State, Toasts, Utilities, Animations
  */
 
 // ─── Mobile Navigation Toggle ──────────────────────────
@@ -11,6 +11,9 @@ document.addEventListener('DOMContentLoaded', () => {
     toggle.addEventListener('click', () => links.classList.toggle('open'));
   }
   updateNavAuth();
+  initScrollAnimations();
+  initNavbarScroll();
+  initCounterAnimations();
 });
 
 // ─── Auth Helpers ───────────────────────────────────────
@@ -52,7 +55,6 @@ function updateNavAuth() {
   const navLinks = document.getElementById('nav-links');
   if (!navLinks) return;
 
-  // Remove any existing auth elements
   const existing = navLinks.querySelector('.nav-auth');
   if (existing) existing.remove();
 
@@ -143,4 +145,93 @@ function amenityIcon(name) {
     'Hot Pools': '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 20c2-2 4-2 6 0s4 2 6 0 4-2 6 0M8 4c0 1.5-1 2-1 3.5S8 10 8 11.5M12 4c0 1.5-1 2-1 3.5s1 2.5 1 4M16 4c0 1.5-1 2-1 3.5s1 2.5 1 4"/></svg>',
   };
   return icons[name] || '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>';
+}
+
+// ═══════════════════════════════════════════════════════════
+// PREMIUM ANIMATIONS
+// ═══════════════════════════════════════════════════════════
+
+// ─── Scroll-Triggered Animations (Intersection Observer) ─
+function initScrollAnimations() {
+  const animatedEls = document.querySelectorAll('[data-animate], [data-animate-stagger]');
+  if (!animatedEls.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animated');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: '0px 0px -40px 0px',
+  });
+
+  animatedEls.forEach(el => observer.observe(el));
+}
+
+// ─── Navbar Glassmorphism on Scroll ─────────────────────
+function initNavbarScroll() {
+  const navbar = document.getElementById('navbar');
+  if (!navbar) return;
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        if (window.scrollY > 60) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+}
+
+// ─── Counter Animation for Stats Bar ────────────────────
+function initCounterAnimations() {
+  const counters = document.querySelectorAll('[data-count]');
+  if (!counters.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  counters.forEach(counter => observer.observe(counter));
+}
+
+function animateCounter(el) {
+  const target = parseInt(el.dataset.count, 10);
+  const duration = 2000;
+  const start = performance.now();
+  const suffix = target >= 10000 ? '+' : target >= 100 ? '+' : '';
+
+  function update(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    // Ease out cubic
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(eased * target);
+
+    if (target >= 10000) {
+      el.textContent = (current / 1000).toFixed(current >= target ? 0 : 1) + 'K+';
+    } else {
+      el.textContent = current + suffix;
+    }
+
+    if (progress < 1) {
+      requestAnimationFrame(update);
+    }
+  }
+
+  requestAnimationFrame(update);
 }

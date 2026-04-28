@@ -59,9 +59,19 @@
     <div class="hero__bg">
       <img src="https://images.unsplash.com/photo-1507699622108-4be3abd695ad?w=1600&h=800&fit=crop" alt="New Zealand landscape" loading="lazy">
     </div>
+    <div class="hero-particles">
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+    </div>
     <div class="container">
       <div class="hero__content">
-        <h1>Your Perfect Getaway Awaits</h1>
+        <h1>Your Perfect<br>Getaway Awaits</h1>
         <p>Discover the best hotels, resorts, and lodges across New Zealand and the Pacific Islands.</p>
         <div class="hero__search">
           <div class="hero__search-field">
@@ -81,10 +91,37 @@
     </div>
   </section>
 
+  <!-- ═══ STATS BAR ═══ -->
+  <div class="stats-bar">
+    <div class="container">
+      <div class="stats-bar__inner" data-animate="fade-up">
+        <div class="stats-bar__item">
+          <div class="stats-bar__number" data-count="500">0</div>
+          <div class="stats-bar__label">Premium Properties</div>
+        </div>
+        <div class="stats-bar__divider"></div>
+        <div class="stats-bar__item">
+          <div class="stats-bar__number" data-count="10000">0</div>
+          <div class="stats-bar__label">Happy Guests</div>
+        </div>
+        <div class="stats-bar__divider"></div>
+        <div class="stats-bar__item">
+          <div class="stats-bar__number" data-count="50">0</div>
+          <div class="stats-bar__label">Destinations</div>
+        </div>
+        <div class="stats-bar__divider"></div>
+        <div class="stats-bar__item">
+          <div class="stats-bar__number" data-count="99">0</div>
+          <div class="stats-bar__label">Satisfaction Rate %</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ═══ WHY CHOOSE US ═══ -->
   <section class="values" id="values">
     <div class="container">
-      <div class="values__grid">
+      <div class="values__grid" data-animate-stagger>
         <div class="value-card">
           <div class="value-card__icon">
             <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -120,11 +157,11 @@
   <!-- ═══ POPULAR DESTINATIONS ═══ -->
   <section class="destinations" id="destinations">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header" data-animate="fade-up">
         <h2>Popular Destinations</h2>
         <p>Explore our most sought-after New Zealand destinations</p>
       </div>
-      <div class="destinations__grid">
+      <div class="destinations__grid" data-animate-stagger>
         <a href="/hotels.html?location=Auckland" class="dest-card">
           <img src="https://images.unsplash.com/photo-1507699622108-4be3abd695ad?w=500&h=700&fit=crop" alt="Auckland" loading="lazy">
           <div class="dest-card__overlay">
@@ -160,11 +197,11 @@
   <!-- ═══ SPECIAL OFFERS ═══ -->
   <section class="offers" id="offers">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header" data-animate="fade-up">
         <h2>Special Offers</h2>
         <p>Take advantage of our exclusive deals and promotions</p>
       </div>
-      <div class="offers__grid">
+      <div class="offers__grid" data-animate-stagger>
         <div class="offer-card">
           <div class="offer-card__image">
             <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=600&h=400&fit=crop" alt="Summer Special" loading="lazy">
@@ -214,11 +251,11 @@
   <!-- ═══ FEATURED PROPERTIES ═══ -->
   <section class="featured" id="featured">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header" data-animate="fade-up">
         <h2>Featured Properties</h2>
         <p>Handpicked accommodations for the ultimate New Zealand experience</p>
       </div>
-      <div class="featured__grid" id="featured-properties">
+      <div class="featured__grid" id="featured-properties" data-animate-stagger>
         <!-- Populated by JS -->
       </div>
     </div>
@@ -265,7 +302,7 @@
     </div>
     <div class="footer__bottom">
       <div class="container">
-        &copy; 2024 NZ Boost Travel. All rights reserved.
+        &copy; 2026 NZ Boost Travel. All rights reserved.
       </div>
     </div>
   </footer>

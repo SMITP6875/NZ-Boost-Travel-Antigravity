@@ -4,39 +4,20 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 /**
  * Create a Stripe Checkout Session for hotel booking
- * @param {Object} bookingData - The booking details
- * @returns {Object} Stripe Checkout Session
  */
 async function createCheckoutSession(bookingData) {
   const {
-    hotelName,
-    hotelId,
-    roomName,
-    roomPrice,
-    extras,
-    guestName,
-    guestEmail,
-    guestPhone,
-    guestAddress,
-    guestCity,
-    guestCountry,
-    checkIn,
-    checkOut,
-    guests,
-    specialRequests,
-    baseUrl,
+    hotelName, hotelId, roomName, roomPrice, extras,
+    guestName, guestEmail, guestPhone, guestAddress, guestCity, guestCountry,
+    checkIn, checkOut, guests, specialRequests, baseUrl,
   } = bookingData;
 
-  // Calculate pricing
-  const extrasTotal = extras
-    ? extras.reduce((sum, e) => sum + (e.price || 0), 0)
-    : 0;
+  const extrasTotal = extras ? extras.reduce((sum, e) => sum + (e.price || 0), 0) : 0;
   const subtotal = roomPrice + extrasTotal;
   const gst = Math.round(subtotal * 0.15 * 100) / 100;
   const total = subtotal + gst;
   const totalCents = Math.round(total * 100);
 
-  // Build line item description
   const lineItemParts = [`Room: ${roomName || 'Standard Room'}`];
   if (checkIn) lineItemParts.push(`Check-in: ${checkIn}`);
   if (checkOut) lineItemParts.push(`Check-out: ${checkOut}`);
@@ -65,15 +46,12 @@ async function createCheckoutSession(bookingData) {
       },
     ],
     metadata: {
-      bookingReference,
-      hotelId,
-      hotelName,
+      bookingReference, hotelId, hotelName,
       roomName: roomName || 'Standard Room',
       roomPrice: roomPrice.toString(),
       extrasTotal: extrasTotal.toString(),
       gst: gst.toString(),
-      guestName,
-      guestEmail,
+      guestName, guestEmail,
       guestPhone: guestPhone || '',
       guestAddress: guestAddress || '',
       guestCity: guestCity || '',
@@ -93,12 +71,9 @@ async function createCheckoutSession(bookingData) {
 
 /**
  * Retrieve checkout session details
- * @param {string} sessionId - Stripe checkout session ID
- * @returns {Object} Session details
  */
 async function getCheckoutSession(sessionId) {
-  const session = await stripe.checkout.sessions.retrieve(sessionId);
-  return session;
+  return await stripe.checkout.sessions.retrieve(sessionId);
 }
 
-module.exports = { createCheckoutSession, getCheckoutSession };
+module.exports = { stripe, createCheckoutSession, getCheckoutSession };
